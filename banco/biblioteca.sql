@@ -1,5 +1,5 @@
 -- Biblioteca Escolar - Modelo relacional SQLite
--- Dados de exemplo alinhados a dados_exemplo/biblioteca.dat; consultas usam 09/11/2026 como referencia.
+-- Dados de exemplo inventados; consultas usam 09/11/2026 como referencia.
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS LIVRO (

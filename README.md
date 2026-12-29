@@ -16,15 +16,15 @@ Sistema de linha de comando, escrito em C, para controlar a biblioteca de uma es
 - Exporta os empréstimos e os cadastros ativos para CSV, sem as senhas.
 - Não deixa emprestar um livro que já saiu, nem excluir livro ou leitor com empréstimo em aberto.
 
-Trecho de uma execução em 29/12/2026, com os dados de exemplo (opção 11, devolução):
+Trecho de uma execução em 29/12/2026, na devolução (opção 11) de um livro emprestado em 01/12/2026:
 
 ```
-Numero do emprestimo: 10
-Data efetiva da devolucao (DD/MM/AAAA; Enter = hoje 29/12/2026):
-Devolucao registrada em 29/12/2026. Multa: R$ 31,50
+Numero do emprestimo: 1
+Data efetiva da devolucao (DD/MM/AAAA; Enter = hoje 29/12/2026): 11/12/2026
+Devolucao registrada em 11/12/2026. Multa: R$ 1,50
 ```
 
-O livro devia ter voltado em 27/10/2026: são 63 dias de atraso x R$ 0,50.
+O livro devia ter voltado em 08/12/2026: são 3 dias de atraso x R$ 0,50.
 
 ## Como rodar
 
@@ -34,7 +34,6 @@ Windows:
 
 ```
 gcc -std=c99 -Wall -Wextra biblioteca.c -o biblioteca.exe
-copy dados_exemplo\biblioteca.dat .
 .\biblioteca.exe
 ```
 
@@ -42,13 +41,18 @@ Linux ou macOS:
 
 ```
 gcc -std=c99 -Wall -Wextra biblioteca.c -o biblioteca
-cp dados_exemplo/biblioteca.dat .
 ./biblioteca
 ```
 
 Entre com o login `admin` e a senha `admin123`, que existem só para demonstração.
 
-Copiar o `biblioteca.dat` é opcional: ele traz 10 livros, 10 leitores e 15 empréstimos. Sem ele, o programa começa vazio. Para recomeçar, apague o `biblioteca.dat` da pasta do programa.
+O programa começa vazio. Para experimentar:
+
+1. Opção **1**: cadastre um livro. Ele recebe o ID 1.
+2. Opção **5**: cadastre um leitor. Ele também recebe o ID 1.
+3. Opção **10**: registre um empréstimo, informando os dois IDs e a data. Com uma data de mais de 7 dias atrás, a devolução (opção **11**) gera multa.
+
+Os dados ficam no arquivo `biblioteca.dat`, criado na pasta do programa. Para recomeçar, feche o programa e apague esse arquivo.
 
 ### Bancos de dados
 
@@ -58,16 +62,6 @@ Copiar o `biblioteca.dat` é opcional: ele traz 10 livros, 10 leitores e 15 empr
 
 Os dois scripts respondem às mesmas seis perguntas: livros disponíveis, empréstimos em aberto, atrasados, mais emprestados, total de multas e autores de cada livro. Eles usam 09/11/2026 como data de referência, para o resultado ser sempre o mesmo.
 
-## Como testar
-
-Com `gcc` e Python 3 instalados:
-
-```
-python testes/test_biblioteca.py
-```
-
-No Linux ou macOS, o comando pode ser `python3`. Os testes compilam o programa em uma pasta temporária e o usam pelo teclado, como uma pessoa faria. Eles cobrem login, prazo, multa, datas inválidas e bloqueios, e conferem as regras do banco SQLite. O script do MongoDB não faz parte dos testes automáticos.
-
 ## Estrutura
 
 | Arquivo | Conteúdo |
@@ -76,8 +70,6 @@ No Linux ou macOS, o comando pode ser `python3`. Os testes compilam o programa e
 | `banco/biblioteca.sql` | Tabelas, restrições, dados e consultas em SQLite |
 | `banco/biblioteca.mongodb.js` | Os mesmos dados e consultas em MongoDB |
 | `banco/modelo.dbml` | Modelo das tabelas |
-| `dados_exemplo/biblioteca.dat` | Dados fictícios para o programa em C |
-| `testes/test_biblioteca.py` | Testes automatizados |
 
 O programa em C não se conecta aos bancos: ele grava em arquivo próprio. São três implementações do mesmo problema.
 

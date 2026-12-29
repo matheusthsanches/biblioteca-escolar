@@ -2,9 +2,7 @@
 biblioteca
 biblioteca.exe
 
-# dados criados ao usar o programa (o exemplo fica em dados_exemplo/)
+# dados criados ao usar o programa
 /biblioteca.dat
 /*.csv
 *.db
-
-__pycache__/

@@ -16,15 +16,15 @@ A command-line system written in C to run a school library: books, readers, loan
 - Exports the loans and the active records to CSV, without the passwords.
 - Refuses to lend a book that is already out, or to delete a book or reader with an open loan.
 
-Part of a run on 2026-12-29, using the sample data (option 11, return a book):
+Part of a run on 2026-12-29, returning (option 11) a book borrowed on 2026-12-01:
 
 ```
-Numero do emprestimo: 10
-Data efetiva da devolucao (DD/MM/AAAA; Enter = hoje 29/12/2026):
-Devolucao registrada em 29/12/2026. Multa: R$ 31,50
+Numero do emprestimo: 1
+Data efetiva da devolucao (DD/MM/AAAA; Enter = hoje 29/12/2026): 11/12/2026
+Devolucao registrada em 11/12/2026. Multa: R$ 1,50
 ```
 
-The book was due on 2026-10-27: 63 days late x R$ 0.50.
+The book was due on 2026-12-08: 3 days late x R$ 0.50.
 
 ## How to run
 
@@ -34,7 +34,6 @@ Windows:
 
 ```
 gcc -std=c99 -Wall -Wextra biblioteca.c -o biblioteca.exe
-copy dados_exemplo\biblioteca.dat .
 .\biblioteca.exe
 ```
 
@@ -42,13 +41,18 @@ Linux or macOS:
 
 ```
 gcc -std=c99 -Wall -Wextra biblioteca.c -o biblioteca
-cp dados_exemplo/biblioteca.dat .
 ./biblioteca
 ```
 
 Sign in with login `admin` and password `admin123`, which exist only for the demo.
 
-Copying `biblioteca.dat` is optional: it brings 10 books, 10 readers and 15 loans. Without it, the program starts empty. To start over, delete `biblioteca.dat` from the program's folder.
+The program starts empty. To try it:
+
+1. Option **1**: add a book. It gets ID 1.
+2. Option **5**: add a reader. It also gets ID 1.
+3. Option **10**: record a loan, giving both IDs and the date (DD/MM/YYYY). With a date more than 7 days ago, returning the book (option **11**) produces a fee.
+
+The data is saved in `biblioteca.dat`, created in the program's folder. To start over, close the program and delete that file.
 
 ### Databases
 
@@ -58,16 +62,6 @@ Copying `biblioteca.dat` is optional: it brings 10 books, 10 readers and 15 loan
 
 Both scripts answer the same six questions: available books, open loans, overdue loans, most borrowed books, total fees and the authors of each book. They use 2026-11-09 as the reference date, so the result is always the same.
 
-## How to test
-
-With `gcc` and Python 3 installed:
-
-```
-python testes/test_biblioteca.py
-```
-
-On Linux or macOS the command may be `python3`. The tests compile the program in a temporary folder and use it through the keyboard, as a person would. They cover login, due dates, fees, invalid dates and blocked actions, and check the rules of the SQLite database. The MongoDB script is not part of the automated tests.
-
 ## Structure
 
 | File | Content |
@@ -76,8 +70,6 @@ On Linux or macOS the command may be `python3`. The tests compile the program in
 | `banco/biblioteca.sql` | Tables, constraints, data and queries in SQLite |
 | `banco/biblioteca.mongodb.js` | The same data and queries in MongoDB |
 | `banco/modelo.dbml` | Table model |
-| `dados_exemplo/biblioteca.dat` | Fictitious data for the C program |
-| `testes/test_biblioteca.py` | Automated tests |
 
 The C program does not connect to the databases: it saves to its own file. These are three implementations of the same problem.
 

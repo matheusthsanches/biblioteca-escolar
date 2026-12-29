@@ -1,5 +1,5 @@
 // Biblioteca Escolar - MongoDB / mongosh
-// Dataset idêntico ao usado em biblioteca.sql e dados_exemplo/biblioteca.dat.
+// Dataset idêntico ao usado em biblioteca.sql.
 // Executar uma vez em banco de demonstração vazio: mongosh <uri> biblioteca.mongodb.js
 var banco = db.getSiblingDB("biblioteca_escolar");
 var dataReferencia = ISODate("2026-11-09T00:00:00.000Z");
