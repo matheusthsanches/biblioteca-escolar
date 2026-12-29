@@ -1,0 +1,72 @@
+Project biblioteca_escolar {
+  database_type: 'SQLite'
+  Note: 'Modelo relacional normalizado da biblioteca escolar'
+}
+
+Table livro {
+  id_livro integer [pk, increment]
+  titulo varchar(120) [not null]
+  isbn varchar(24) [not null, unique]
+  categoria varchar(100) [not null]
+  ano_publicacao integer [not null]
+  ativo boolean [not null, default: true]
+  Note: 'Disponibilidade é derivada da existência de empréstimo em aberto.'
+}
+
+Table autor {
+  id_autor integer [pk, increment]
+  nome varchar(80) [not null, unique]
+}
+
+Table livro_autor {
+  id_livro integer [not null]
+  id_autor integer [not null]
+  ordem integer [not null]
+
+  indexes {
+    (id_livro, id_autor) [pk]
+    (id_livro, ordem) [unique]
+  }
+}
+
+Table leitor {
+  id_leitor integer [pk, increment]
+  nome varchar(100) [not null]
+  turma varchar(100) [not null]
+  email varchar(100) [not null, unique]
+  ativo boolean [not null, default: true]
+}
+
+Table funcionario {
+  id_funcionario integer [pk, increment]
+  nome varchar(100) [not null]
+  login varchar(32) [not null, unique]
+  senha varchar(100) [not null]
+  ativo boolean [not null, default: true]
+}
+
+Table emprestimo {
+  id_emprestimo integer [pk, increment]
+  id_livro integer [not null]
+  id_leitor integer [not null]
+  id_funcionario integer [not null]
+  data_emprestimo date [not null]
+  data_prevista date [not null, note: 'Data do empréstimo + 7 dias']
+  data_devolucao date
+  Note: 'NULL em data_devolucao representa empréstimo em aberto.'
+}
+
+Table multa {
+  id_multa integer [pk, increment]
+  id_emprestimo integer [not null, unique]
+  dias_atraso integer [not null]
+  situacao varchar(10) [not null, default: 'PENDENTE']
+  Note: 'Valor em reais é calculado por dias_atraso * 0,50. Em aberto, calcula-se até a data de consulta.'
+}
+
+Ref: livro_autor.id_livro > livro.id_livro
+Ref: livro_autor.id_autor > autor.id_autor
+Ref: emprestimo.id_livro > livro.id_livro
+Ref: emprestimo.id_leitor > leitor.id_leitor
+Ref: emprestimo.id_funcionario > funcionario.id_funcionario
+Ref: multa.id_emprestimo - emprestimo.id_emprestimo
